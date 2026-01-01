@@ -31,7 +31,13 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- Research integrity: ≥50% peer-reviewed sources, minimum 15 sources, APA citation style
+- Zero hallucination guarantee: RAG system must refuse to answer with insufficient context
+- Reproducible pipeline: All processes must be documented and automated
+- Technical writing accessibility: Flesch-Kincaid grade level 10-12 compliance
+- AI-native architecture standards: Required technology stack alignment
+- Source verification: All claims must be verifiable from credible sources
+- Zero plagiarism: Proper attribution and citation required for all content
 
 ## Project Structure
 

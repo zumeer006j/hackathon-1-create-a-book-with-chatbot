@@ -1,0 +1,426 @@
+/**
+ * Any CSS included here will be global. The classic template
+ * bundles Infima by default. Infima is a CSS framework designed to
+ * work well for content-centric websites.
+ */
+
+/**
+ * Any CSS included here will be global. The classic template
+ * bundles Infima by default. Infima is a CSS framework designed to
+ * work well for content-centric websites.
+ */
+
+/* Modern color palette with improved accessibility */
+:root {
+  --ifm-color-primary: #3578e5; /* Modern blue */
+  --ifm-color-primary-dark: #265dcd;
+  --ifm-color-primary-darker: #2458c3;
+  --ifm-color-primary-darkest: #1d49a0;
+  --ifm-color-primary-light: #4e88e9;
+  --ifm-color-primary-lighter: #5a91eb;
+  --ifm-color-primary-lightest: #79a8ee;
+  --ifm-color-secondary: #6c757d; /* Gray for secondary elements */
+  --ifm-color-success: #28a745; /* For positive feedback */
+  --ifm-color-info: #17a2b8; /* For informational elements */
+  --ifm-color-warning: #ffc107; /* For warnings */
+  --ifm-color-danger: #dc3545; /* For errors */
+
+  /* Improved typography and spacing */
+  --ifm-code-font-size: 90%;
+  --ifm-line-height-base: 1.7;
+  --ifm-spacing-horizontal: 1.5rem;
+  --ifm-spacing-vertical: 1.5rem;
+  --ifm-global-radius: 8px;
+  --ifm-global-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+
+  /* Enhanced code block styling */
+  --ifm-code-background: #f6f7f8;
+  --ifm-code-color: #37474f;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+
+  /* Better contrast for accessibility */
+  --ifm-navbar-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.12), 0 1px 2px 0 rgba(0, 0, 0, 0.24);
+  --ifm-footer-shadow: 0 -1px 3px 0 rgba(0, 0, 0, 0.12), 0 -1px 2px 0 rgba(0, 0, 0, 0.24);
+
+  /* Font stack with system fonts for better performance */
+  --ifm-font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+
+  /* Improved heading sizes for better visual hierarchy */
+  --ifm-h1-font-size: 2.5rem;
+  --ifm-h2-font-size: 2rem;
+  --ifm-h3-font-size: 1.75rem;
+  --ifm-h4-font-size: 1.5rem;
+  --ifm-h5-font-size: 1.25rem;
+  --ifm-h6-font-size: 1rem;
+
+  /* Consistent line heights for readability */
+  --ifm-line-height-base: 1.7;
+  --ifm-line-height-heading: 1.3;
+
+  /* Improved text contrast and readability */
+  --ifm-color-content: #292929;
+  --ifm-color-content-secondary: #5c5c5c;
+
+  /* Better paragraph spacing */
+  --ifm-paragraph-margin-bottom: 1.2rem;
+}
+
+/* Improved dark mode palette with enhanced accessibility */
+[data-theme='dark'] {
+  --ifm-color-primary: #4e88e9;
+  --ifm-color-primary-dark: #3578e5;
+  --ifm-color-primary-darker: #265dcd;
+  --ifm-color-primary-darkest: #1d49a0;
+  --ifm-color-primary-light: #6799ec;
+  --ifm-color-primary-lighter: #79a8ee;
+  --ifm-color-primary-lightest: #94bdf0;
+  --ifm-color-secondary: #95a5a6; /* Lighter gray for dark mode */
+  --ifm-color-success: #2ecc71; /* Adjusted for dark mode */
+  --ifm-color-info: #3498db; /* Adjusted for dark mode */
+  --ifm-color-warning: #f39c12; /* Adjusted for dark mode */
+  --ifm-color-danger: #e74c3c; /* Adjusted for dark mode */
+
+  /* Dark mode specific values */
+  --ifm-code-background: #2d3748;
+  --ifm-code-color: #e2e8f0;
+  --docusaurus-highlighted-code-line-bg: rgba(255, 255, 255, 0.1);
+
+  /* Improved contrast in dark mode */
+  --ifm-background-color: #1a202c;
+  --ifm-background-surface-color: #2d3748;
+  --ifm-text-color: #e2e8f0;
+  --ifm-text-color-secondary: #a0aec0;
+  --ifm-border-color: #4a5568;
+
+  /* Dark mode typography improvements */
+  --ifm-color-content: #e2e8f0;
+  --ifm-color-content-secondary: #a0aec0;
+}
+
+/* Accessibility enhancements for better contrast ratios */
+/* Ensure WCAG 2.1 AA compliance for text contrast */
+:root {
+  /* Enhanced contrast for primary text */
+  --ifm-color-content: #1a1a1a; /* Very dark gray for better contrast */
+  --ifm-color-content-secondary: #4d4d4d; /* Darker secondary text */
+
+  /* Ensure sufficient contrast for UI elements */
+  --ifm-color-emphasis-0: #000000; /* Black */
+  --ifm-color-emphasis-100: #1a1a1a;
+  --ifm-color-emphasis-200: #333333;
+  --ifm-color-emphasis-300: #4d4d4d;
+  --ifm-color-emphasis-400: #666666;
+  --ifm-color-emphasis-500: #808080;
+  --ifm-color-emphasis-600: #999999;
+  --ifm-color-emphasis-700: #b3b3b3;
+  --ifm-color-emphasis-800: #cccccc;
+  --ifm-color-emphasis-900: #e6e6e6;
+  --ifm-color-emphasis-1000: #ffffff; /* White */
+}
+
+/* Dark mode accessibility enhancements */
+[data-theme='dark'] {
+  --ifm-color-content: #ffffff; /* White for maximum contrast */
+  --ifm-color-content-secondary: #d6d6d6; /* Lighter gray for secondary text */
+}
+
+/* Focus indicators for keyboard navigation */
+button:focus,
+a:focus,
+input:focus,
+select:focus,
+textarea:focus,
+[tabindex]:focus {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --ifm-color-primary: #005fcc;
+    --ifm-color-primary-dark: #004c99;
+    --ifm-color-primary-darker: #003d7a;
+    --ifm-color-primary-darkest: #002244;
+    --ifm-color-primary-light: #338cff;
+    --ifm-color-primary-lighter: #66adff;
+    --ifm-color-primary-lightest: #99cfff;
+  }
+
+  [data-theme='dark'] {
+    --ifm-color-primary: #7ebfff;
+    --ifm-color-primary-dark: #4a88e6;
+    --ifm-color-primary-darker: #2e70cc;
+    --ifm-color-primary-darkest: #1a57ad;
+    --ifm-color-primary-light: #b2d4ff;
+    --ifm-color-primary-lighter: #d6e5ff;
+    --ifm-color-primary-lightest: #f0f7ff;
+  }
+}
+
+/* Reduced motion support for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Additional typography enhancements */
+.markdown h1, .markdown h2, .markdown h3, .markdown h4, .markdown h5, .markdown h6 {
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 1rem;
+  line-height: var(--ifm-line-height-heading);
+}
+
+.markdown h1 {
+  font-size: var(--ifm-h1-font-size);
+  border-bottom: 1px solid var(--ifm-color-emphasis-300);
+  padding-bottom: 0.3rem;
+}
+
+.markdown h2 {
+  font-size: var(--ifm-h2-font-size);
+}
+
+.markdown h3 {
+  font-size: var(--ifm-h3-font-size);
+}
+
+.markdown p {
+  line-height: var(--ifm-line-height-base);
+  margin-bottom: var(--ifm-paragraph-margin-bottom);
+  color: var(--ifm-color-content);
+}
+
+.markdown a {
+  text-decoration: none;
+}
+
+.markdown a:hover {
+  text-decoration: underline;
+}
+
+/* Improved layout styles with better spacing and visual hierarchy */
+.container {
+  padding: 0 var(--ifm-spacing-horizontal);
+}
+
+.main-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Enhanced card and container styles */
+.card {
+  border-radius: var(--ifm-global-radius);
+  box-shadow: var(--ifm-global-shadow);
+  border: none;
+  transition: box-shadow 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 6px 12px -2px rgba(0, 0, 0, 0.15);
+}
+
+/* Improved navigation spacing */
+.navbar {
+  padding: 0.75rem 0;
+  box-shadow: var(--ifm-navbar-shadow);
+}
+
+.navbar__item, .navbar__link {
+  margin: 0 0.5rem;
+}
+
+/* Better sidebar spacing */
+.menu {
+  padding: 1rem 0;
+}
+
+.menu__list {
+  margin: 0;
+}
+
+.menu__link {
+  padding: 0.5rem 1rem;
+  border-radius: var(--ifm-global-radius);
+  margin: 0.125rem 0.5rem;
+}
+
+.menu__link--active {
+  background-color: var(--ifm-color-emphasis-200);
+}
+
+/* Enhanced content layout */
+.content {
+  padding-top: 1.5rem;
+  padding-bottom: 2rem;
+}
+
+/* Improved code block styling */
+.code-block {
+  border-radius: var(--ifm-global-radius);
+  margin: 1rem 0;
+}
+
+/* Better list spacing */
+ul, ol {
+  margin: 1rem 0;
+  padding-left: 1.5rem;
+}
+
+li {
+  margin-bottom: 0.5rem;
+}
+
+/* Enhanced blockquote styling */
+blockquote {
+  border-left: 4px solid var(--ifm-color-primary);
+  background-color: var(--ifm-color-emphasis-100);
+  padding: 1rem 1.5rem;
+  margin: 1.5rem 0;
+  border-radius: 0 var(--ifm-global-radius) var(--ifm-global-radius) 0;
+}
+
+/* Footer improvements */
+.footer {
+  padding: 2rem 0 1.5rem;
+  box-shadow: var(--ifm-footer-shadow);
+}
+
+/* Responsive layout adjustments */
+@media (max-width: 996px) {
+  .main-wrapper {
+    padding: 0 0.5rem;
+  }
+
+  .container {
+    padding: 0 var(--ifm-spacing-horizontal);
+  }
+
+  /* Mobile navigation improvements */
+  .navbar__items--right {
+    display: none;
+  }
+
+  .navbar-sidebar__brand {
+    padding: 0.5rem 1rem;
+  }
+
+  /* Adjust headings for mobile */
+  .markdown h1 {
+    font-size: 2rem;
+  }
+
+  .markdown h2 {
+    font-size: 1.75rem;
+  }
+
+  .markdown h3 {
+    font-size: 1.5rem;
+  }
+
+  /* Better mobile list spacing */
+  ul, ol {
+    padding-left: 1rem;
+  }
+
+  /* Mobile-friendly code blocks */
+  .code-block {
+    font-size: 0.875rem;
+    overflow-x: auto;
+  }
+
+  /* Mobile card adjustments */
+  .card {
+    margin: 0.75rem 0;
+  }
+
+  /* Footer adjustments */
+  .footer {
+    padding: 1.5rem 0 1rem;
+  }
+}
+
+/* Extra small devices (phones, 600px and down) */
+@media (max-width: 600px) {
+  :root {
+    /* Slightly smaller base font size for very small screens */
+    --ifm-h1-font-size: 2rem;
+    --ifm-h2-font-size: 1.5rem;
+    --ifm-h3-font-size: 1.25rem;
+  }
+
+  /* Adjust main content padding */
+  .main-wrapper {
+    padding: 0 0.25rem;
+  }
+
+  /* Mobile navigation menu */
+  .menu__link {
+    padding: 0.5rem 0.75rem;
+    margin: 0.125rem 0.25rem;
+  }
+
+  /* Better mobile button sizing */
+  .button {
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  /* Adjust spacing in tight spaces */
+  .content {
+    padding-top: 1rem;
+    padding-bottom: 1.5rem;
+  }
+
+  /* Mobile-friendly blockquotes */
+  blockquote {
+    margin: 1rem 0;
+    padding: 0.75rem 1rem;
+  }
+}
+
+/* Touch-friendly enhancements */
+@media (hover: none) and (pointer: coarse) {
+  /* Larger touch targets for mobile devices */
+  .navbar__link,
+  .menu__link,
+  .pagination-nav__link {
+    min-height: 44px; /* Minimum touch target size of 44px */
+    min-width: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  .navbar__link {
+    padding: 0.5rem;
+  }
+
+  .menu__link {
+    padding: 0.75rem 1rem;
+  }
+
+  /* Increase tap area for buttons */
+  button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* Improved focus styles for accessibility on mobile */
+@media (max-width: 996px) {
+  button:focus,
+  a:focus,
+  input:focus,
+  select:focus,
+  textarea:focus,
+  [tabindex]:focus {
+    outline: 2px solid var(--ifm-color-primary);
+    outline-offset: 2px;
+  }
+}

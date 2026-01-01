@@ -1,0 +1,115 @@
+/**
+ * CSS module for navigation component
+ */
+
+.navigation {
+  width: 100%;
+}
+
+.navigationList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navItem {
+  margin: 0.25rem 0;
+}
+
+.navCategory {
+  margin: 0.125rem 0;
+}
+
+.navCategoryButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.625rem 1rem;
+  border: none;
+  background: none;
+  font-weight: 600;
+  color: var(--ifm-color-content);
+  cursor: pointer;
+  border-radius: var(--ifm-global-radius);
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.navCategoryButton:hover {
+  background-color: var(--ifm-color-emphasis-100);
+}
+
+.navCategoryLabel {
+  flex-grow: 1;
+}
+
+.navCategoryChevron {
+  transition: transform 0.2s ease;
+  font-size: 0.75rem;
+  margin-left: 0.5rem;
+  color: var(--ifm-color-emphasis-600);
+}
+
+.navCategoryChevronRotated {
+  transform: rotate(180deg);
+}
+
+.navCategoryItems {
+  list-style: none;
+  margin: 0;
+  padding-left: 1rem;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.navCategoryExpanded > .navCategoryItems {
+  max-height: none;
+}
+
+.navLink {
+  display: block;
+  padding: 0.5rem 1rem;
+  text-decoration: none;
+  color: var(--ifm-color-content-secondary);
+  border-radius: var(--ifm-global-radius);
+  transition: all 0.2s ease;
+}
+
+.navLink:hover {
+  background-color: var(--ifm-color-emphasis-100);
+  color: var(--ifm-color-primary);
+}
+
+.navLinkActive {
+  background-color: var(--ifm-color-primary);
+  color: white !important;
+  font-weight: 600;
+}
+
+.navItemSubItem {
+  margin: 0.125rem 0;
+}
+
+.navCategorySubItem {
+  margin: 0.125rem 0;
+}
+
+.navCategoryActive {
+  font-weight: 600;
+}
+
+.navCategoryActive .navCategoryButton {
+  color: var(--ifm-color-primary);
+}
+
+@media (max-width: 996px) {
+  .navCategoryButton {
+    padding: 0.5rem 0.75rem;
+  }
+
+  .navLink {
+    padding: 0.4rem 0.75rem;
+  }
+}

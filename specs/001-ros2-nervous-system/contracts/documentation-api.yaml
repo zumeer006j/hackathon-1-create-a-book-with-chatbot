@@ -1,0 +1,173 @@
+# Documentation API Contract for ROS 2 Nervous System Module
+# This contract defines the expected structure and behavior of the documentation system
+
+openapi: 3.0.0
+info:
+  title: ROS 2 Nervous System Documentation API
+  description: API contract for the educational documentation system covering ROS 2 as a robotic nervous system
+  version: 1.0.0
+
+paths:
+  /module-1:
+    get:
+      summary: Get Module 1 overview
+      description: Retrieve the main overview page for Module 1 - The Robotic Nervous System (ROS 2)
+      responses:
+        '200':
+          description: Module 1 overview page
+          content:
+            text/html:
+              schema:
+                type: string
+                example: "<html><head><title>Module 1: The Robotic Nervous System (ROS 2)</title></head><body>...</body></html>"
+
+  /module-1/chapter-1:
+    get:
+      summary: Get Chapter 1 - ROS 2 & Physical AI
+      description: Retrieve content for Chapter 1 covering ROS 2 fundamentals and physical AI
+      responses:
+        '200':
+          description: Chapter 1 content
+          content:
+            text/html:
+              schema:
+                type: string
+                example: "<html><head><title>Chapter 1: ROS 2 & Physical AI</title></head><body>...</body></html>"
+
+  /module-1/chapter-2:
+    get:
+      summary: Get Chapter 2 - ROS 2 Communication Model
+      description: Retrieve content for Chapter 2 covering nodes, topics, services, and actions
+      responses:
+        '200':
+          description: Chapter 2 content
+          content:
+            text/html:
+              schema:
+                type: string
+                example: "<html><head><title>Chapter 2: ROS 2 Communication Model</title></head><body>...</body></html>"
+
+  /module-1/chapter-3:
+    get:
+      summary: Get Chapter 3 - AI Agents to Robot Control
+      description: Retrieve content for Chapter 3 covering bridging AI outputs to controllers
+      responses:
+        '200':
+          description: Chapter 3 content
+          content:
+            text/html:
+              schema:
+                type: string
+                example: "<html><head><title>Chapter 3: AI Agents to Robot Control</title></head><body>...</body></html>"
+
+  /module-1/chapter-4:
+    get:
+      summary: Get Chapter 4 - Humanoid Modeling with URDF
+      description: Retrieve content for Chapter 4 covering URDF for humanoid robots
+      responses:
+        '200':
+          description: Chapter 4 content
+          content:
+            text/html:
+              schema:
+                type: string
+                example: "<html><head><title>Chapter 4: Humanoid Modeling with URDF</title></head><body>...</body></html>"
+
+  /search:
+    get:
+      summary: Search documentation
+      description: Search across all documentation content
+      parameters:
+        - name: query
+          in: query
+          required: true
+          schema:
+            type: string
+          description: Search query string
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 10
+          description: Maximum number of results to return
+      responses:
+        '200':
+          description: Search results
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  results:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        title:
+                          type: string
+                        url:
+                          type: string
+                        excerpt:
+                          type: string
+
+components:
+  schemas:
+    ChapterContent:
+      type: object
+      properties:
+        title:
+          type: string
+          description: Title of the chapter
+        content:
+          type: string
+          description: HTML content of the chapter
+        learningObjectives:
+          type: array
+          items:
+            type: string
+          description: List of learning objectives for the chapter
+        keywords:
+          type: array
+          items:
+            type: string
+          description: Important keywords covered in the chapter
+        nextChapter:
+          type: string
+          description: URL to the next chapter
+        previousChapter:
+          type: string
+          description: URL to the previous chapter
+
+    SearchResults:
+      type: object
+      properties:
+        query:
+          type: string
+          description: The search query that was executed
+        totalResults:
+          type: integer
+          description: Total number of results found
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/SearchResult'
+        took:
+          type: number
+          description: Time taken to execute the search in milliseconds
+
+    SearchResult:
+      type: object
+      properties:
+        title:
+          type: string
+          description: Title of the matching document
+        url:
+          type: string
+          description: Relative URL to the document
+        excerpt:
+          type: string
+          description: Excerpt of the matching content
+        score:
+          type: number
+          description: Relevance score of the match

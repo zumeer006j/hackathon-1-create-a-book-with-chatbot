@@ -1,0 +1,164 @@
+/**
+ * CSS module for mobile navigation component
+ */
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.drawer {
+  width: 80%;
+  max-width: 320px;
+  height: 100%;
+  background-color: var(--ifm-background-color);
+  box-shadow: -2px 0 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(0);
+  transition: transform 0.3s ease;
+}
+
+.drawerHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  border-bottom: 1px solid var(--ifm-color-emphasis-200);
+}
+
+.drawerTitle {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: var(--ifm-global-radius);
+  color: var(--ifm-color-content);
+}
+
+.closeButton:hover {
+  background-color: var(--ifm-color-emphasis-100);
+}
+
+.navigation {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.5rem 0;
+}
+
+.navigationList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navItem {
+  margin: 0.125rem 0.5rem;
+}
+
+.navCategory {
+  margin: 0.125rem 0.5rem;
+}
+
+.navCategoryLevel0 {
+  margin: 0.125rem 0.5rem;
+}
+
+.navCategoryLevel1 {
+  margin: 0.125rem 1rem;
+}
+
+.navCategoryButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: none;
+  background: none;
+  font-weight: 600;
+  color: var(--ifm-color-content);
+  cursor: pointer;
+  border-radius: var(--ifm-global-radius);
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.navCategoryButton:hover {
+  background-color: var(--ifm-color-emphasis-100);
+}
+
+.navCategoryLabel {
+  flex-grow: 1;
+}
+
+.navCategoryChevron {
+  transition: transform 0.2s ease;
+  font-size: 0.875rem;
+  color: var(--ifm-color-emphasis-600);
+}
+
+.navCategoryChevronRotated {
+  transform: rotate(180deg);
+}
+
+.navCategoryItems {
+  list-style: none;
+  margin: 0.25rem 0 0.25rem 0;
+  padding: 0;
+  border-left: 2px solid var(--ifm-color-emphasis-200);
+  padding-left: 0.5rem;
+}
+
+.navLink {
+  display: block;
+  padding: 0.75rem 1rem;
+  text-decoration: none;
+  color: var(--ifm-color-content-secondary);
+  border-radius: var(--ifm-global-radius);
+  transition: all 0.2s ease;
+}
+
+.navLink:hover {
+  background-color: var(--ifm-color-emphasis-100);
+  color: var(--ifm-color-primary);
+}
+
+.navLinkActive {
+  background-color: var(--ifm-color-primary);
+  color: white !important;
+  font-weight: 600;
+}
+
+.navCategoryActive .navCategoryButton {
+  color: var(--ifm-color-primary);
+}
+
+/* Animation for drawer */
+.drawer {
+  transform: translateX(100%);
+}
+
+.drawer[data-open="true"] {
+  transform: translateX(0);
+}
+
+@media (min-width: 997px) {
+  .overlay {
+    display: none;
+  }
+}
